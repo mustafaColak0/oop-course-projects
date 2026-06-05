@@ -1,0 +1,74 @@
+@startuml Chess
+
+title Chess Set
+
+class ChessSet{
+    +pieces :List[piece]
+    +board:Board
+}
+class Board{
+    +chess_set:ChessSet
+    +positions:Position
+}
+
+abstract class Piece{
+    +chess_set:ChessSet
+    +color:color
+    -move(board:Board)
+}
+
+class Position{
+    +chess_board:Board
+}
+
+class Player{
+    +PlayerName:String
+}
+class King{
+    +shape
+     -move(board:Board)
+}
+
+class Knight{
+    +shape
+     -move(board:Board)
+}
+class Bishop{
+    +shape
+     -move(board:Board)
+}
+class Pawn{
+    +shape
+     -move(board:Board)
+}
+class Rook{
+    +shape
+     -move(board:Board)
+}
+class Queen{
+    +shape
+     -move(board:Board)
+}
+
+
+' --- MİMARİ İLİŞKİLER ---
+
+' Satranç seti; tahta, taşlar ve 2 oyuncudan oluşur (Aggregation)
+ChessSet "1" o-- "1" Board : has >
+ChessSet "1" o-- "32" Piece : contains >
+ChessSet "1" o-- "2" Player : plays >
+
+' Tahta, 64 adet kare pozisyondan oluşur (Composition)
+Board "1" *-- "64" Position : consists of >
+
+' --- KALITIM (INHERITANCE) OKLARI ---
+' Alt sınıflar Piece ata sınıfından türetilir (<|-- işareti)
+Piece <|-- King :<<extends>>
+Piece <|-- Queen :<<extends>>
+Piece <|-- Rook :<<extends>>
+Piece <|-- Knight: <<extends>>
+Piece <|-- Bishop: <<extends>>
+Piece <|-- Pawn:<<extends>>
+hide empty members
+
+@enduml

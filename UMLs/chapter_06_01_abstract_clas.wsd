@@ -1,0 +1,43 @@
+@startuml abstract Class
+
+title Shape Model
+class Shape{
+    #x:int
+    #y:int
+    --
+    +getX()int
+    +getY()int
+    --
+    +setX()
+    +setY()
+    --
+    +Shape()
+    +Shape(x:int ,y:int)
+    --
+    +{abstract}draw()
+}
+class Triangle{
+    +Triangle(x:int,y:int)
+    --
+    +draw()
+}
+
+class Rectangle{
+    +Rectangle(x:int,y:int)
+    --
+    +draw()
+}
+
+class Square{
+    +Squre(x:int)
+    --
+    +draw()
+}
+
+
+Triangle -up-|> Shape: <<extends>>
+Rectangle -up-|> Shape: <<extends>>
+Square -up-|>  Rectangle: <<extends>>
+
+hide empty members
+@enduml

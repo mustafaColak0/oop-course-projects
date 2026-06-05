@@ -1,0 +1,16 @@
+@startuml CarModel
+
+title Car Model
+
+class Car{
+    -manufacturer:string
+    -model:string
+    -year:int
+    +color
+    +activateWipers(speed):void
+    +playRadio(station):void
+    +drive():void
+    +stop():void
+}
+
+@enduml

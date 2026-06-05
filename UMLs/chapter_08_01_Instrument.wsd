@@ -1,0 +1,32 @@
+@startuml Instrument
+
+title Instrument
+interface Instrument{
+        +play()
+}
+interface ElectronicInstrument{
++tune()
+    }
+    interface KeyboardsInstrument{
+        +press()
+    }
+class Gitar{
+    +play()
+}
+class Piano{
+    +play()
+}
+class Orchestra{
+    -instrument : Instrument[]
+    +playAll()
+}
+
+Gitar .up-|> Instrument : <<implements>>
+Gitar .up-|> ElectronicInstrument : <<implements>>
+
+Piano .up-|> Instrument : <<implements>>
+Piano .up-|> KeyboardsInstrument: <<implements>>
+
+
+hide empty members
+@enduml

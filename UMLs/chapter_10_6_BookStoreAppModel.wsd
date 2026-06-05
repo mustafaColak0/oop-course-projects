@@ -1,0 +1,95 @@
+@startuml Book Store
+
+title Book Store Model
+
+class Book{
+    -bookId
+    -title
+    -price
+    -CategoryId
+    +getBookId()
+    +getTitle()
+    +getPrice()
+    +getCategoryId()
+    --
+    +setBookId(value)
+    +setTitle(value)
+    +setPrice(value)
+    +setCategoryId(value)
+    --
+    +Book()
+    +Book(id,title,price)
+}
+
+
+class Category{
+     -CategoryId
+     -CategoryName
+     -books:Book[]
+     --
+     +getCategoryId()
+     +getCategoryName()
+     +getBooks()
+     --
+     +setCategoryId(value)
+     +setCategoryName(value)
+     +setBooks()
+     --
+     +Category()
+}
+
+class BookDetail{
+    -BookDetailId
+    -publisher
+    -ISBN
+    --
+    +getBookDetailId()
+    +getPublisher()
+    +getISBN()
+    --
+    +setBookDetailId(value)
+    +setPublisher(value)
+    +setISBN(value)
+    --
+    +BookDetail()
+}
+
+class Author{
+    -AuthorId
+    -FullName
+    -bookAuthors
+    --
+    getAuthorId()
+    getFullName()
+    getBookAuthors()
+    --
+    setAuthorId(value)
+    setFullName(value)
+    setBookAuthors(value)
+    --
+    Author()
+}
+Class BookAuthor{
+    -bookAuthorId
+    -bookId
+    -authorId
+    --
+    +getBookAuthorId
+    +getBookId
+    +getAuthorId
+    --
+    +setBookAuthorId(value)
+    +setBookId(value)
+    +setAuthorId(value)
+    --
+    +BookAuthor()
+}
+
+Category "1" <-- "0..*" Book : one to many
+Book "1" *-up-o "1..*" BookDetail : one to one
+Book "1" <-- "0..*" BookAuthor : one to many
+Author "1" *-up-o "0..*" BookAuthor : one to many
+
+hide empty members
+
+@enduml

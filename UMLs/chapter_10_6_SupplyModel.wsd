@@ -1,0 +1,60 @@
+@startuml Suply Model
+
+title Supply Model
+
+class Employee{
+    +EmployeeId:Integer
+    +LoginName:String
+    +password:int
+    +Department:String
+    +FirstName:String
+    +LastName:String
+    Login()
+}
+class DepartmentManager{
+    +EmployeeId:Integer
+    +LoginName:String
+    +password:int
+    +Department:String
+    +FirstName:String
+    +LastName:String
+    ApprovePurchase()
+}
+class Order{
+    +OrderNumber:Long
+    +OrderData:Date
+    +Status:String
+    AddItem()
+    RemoveItem()
+    SubmitOrder()
+}
+class ProductCatalog{
+    +ListCategories()
+    +ListProducts()
+    }
+class Product{
+    +ProductNumber:String
+    +ProductName:String
+    +Description:String
+    +UnitPrice:Decimal
+    +Category:String
+    +VenderCode:String
+}
+
+
+class OrderItem{
+    +ProductNumber:String
+    +Quantity:int
+    +UnitPrice:Decimal
+}
+
+Employee <|-down- DepartmentManager : <<inheritance>>
+Employee <|-Order : 1 has make an 0..n
+Order <|-OrderItem : 1 contains 1..n
+OrderItem <|-down-Product : 1 contains 1..n
+Product <|-left-ProductCatalog : 1 contains 1..n
+
+
+hide empty members
+
+@enduml

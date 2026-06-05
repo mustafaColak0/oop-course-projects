@@ -1,0 +1,38 @@
+@startuml Inheritance
+title Vehicle
+
+class Vehicle{
+#manufacturer:string
+#year:int
+#color:str 
++start()
++stop()
++drive()
++toString()
+}
+
+class Car {
+    +openSunrootf()
+}
+
+class Truck {
++transport()
+}
+
+class Bus{
+
++scheduling()
+}
+
+class SchoolBus {
++getFare()
+}
+Bus -u-|> Vehicle : <<extends>> 
+Truck -u-|> Vehicle : <<extends>>
+Car -u-|> Vehicle : <<extends>>
+SchoolBus -u-|> Bus : <<extends>>
+
+
+hide empty member
+
+@enduml
